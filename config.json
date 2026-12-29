@@ -274,5 +274,8 @@
       "source": "sys"
     }
   },
-  "relaunch_menu_on_exit": true
+  "relaunch_menu_on_exit": true,
+  "gyro_bridge": {
+    "enabled": true
+  }
 }

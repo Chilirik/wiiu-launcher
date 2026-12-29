@@ -95,6 +95,8 @@ pip install pillow numpy sounddevice
 | `setup_wiiu_pad.sh` | Настройка Switch (L4T Ubuntu): SSH, Moonlight-Qt, отключение системного скриншота, шаблон автозапуска. |
 | `fix_sunshine_minus.bat` | Запуск исправления Sunshine от имени администратора (UAC). |
 | `fix_sunshine_minus.ps1` | Ставит `back_button_timeout = -1` в `sunshine.conf` и перезапускает `SunshineService`. |
+| `wiiu_gyro_bridge.py` | DSU-мост гироскопа на ПК: отдаёт Cemu motion по UDP/DSU; `--patch-cemu` добавляет DSU-контроллер в профиль Cemu. |
+| `switch_gyro_client.py` | Клиент для Switch: читает IIO gyro/accel и шлёт на ПК. |
 | `README.md` | Этот файл. |
 | `.gitignore` | Исключает архивы, образы, `_work/`, `_stage/`, `_sd_backup/`, логи и т.п. |
 
@@ -287,6 +289,7 @@ run_wiiu_launcher.bat --test-splash 00050010-1004A200  :: показать за�
 run_wiiu_launcher.bat --test-seconds 4                 :: длительность --test-splash
 run_wiiu_launcher.bat --no-splash  :: без заставок
 run_wiiu_launcher.bat --no-sound   :: без bootSound
+run_wiiu_launcher.bat --no-gyro    :: не запускать DSU-мост гироскопа
 run_wiiu_launcher.bat --verbose    :: подробный лог
 run_wiiu_launcher.bat --config C:\path\config.json     :: другой конфиг
 ```
@@ -325,6 +328,7 @@ run_wiiu_launcher.bat --config C:\path\config.json     :: другой конф�
 | `ignore_auto_switch_prefixes` | Title ID, которые не считаются переключением (по умолчанию апплеты `00050030`). |
 | `titles` | Словарь `Title ID → {name, path, meta, source}`; генерируется `--rescan`. |
 | `relaunch_menu_on_exit` | Поднимать Wii U Menu, если Cemu закрылся на игре/приложении. |
+| `gyro_bridge.enabled` | Запускать ли DSU-мост гироскопа вместе с лаунчером (по умолчанию `true`). |
 
 ## Кнопки Switch и исправление Minus/Capture
 
@@ -437,12 +441,31 @@ Nintendo Switch без `misc1`, и Capture перестаёт это делат�
 - Лаунчер кэширует список мониторов при старте — перезапустите его.
 - Картинка заставки масштабируется под любой размер монитора, включая 4K.
 
+## Гироскоп (DSU-мост)
+
+Кнопки/стики идут как раньше (Switch → Moonlight → Sunshine → DirectInput), а motion передаётся
+отдельным каналом: **Switch → UDP 26761 → `wiiu_gyro_bridge.py` → DSU 26760 → Cemu**.
+
+1. На ПК закройте Cemu и один раз выполните:
+   ```bat
+   python wiiu_gyro_bridge.py --patch-cemu
+   ```
+   Скрипт добавит в `controller0.xml` второй `<controller>` с `DSUClient` (только motion, без кнопок).
+   Резервная копия — `controller0.xml.bak2`.
+2. На Switch скопируйте `switch_gyro_client.py` и запустите рядом с Moonlight:
+   ```bash
+   python3 switch_gyro_client.py 192.168.1.50
+   ```
+3. Запустите лаунчер — он сам поднимет мост (`gyro_bridge.enabled`), если он не запущен вручную.
+   Если гироскоп работает неверно, поменяйте знаки осей:
+   `--gyro-signs 1,1,1 --accel-signs 1,1,1` (или `-1`), а также укажите `--gyro-device`/`--accel-device`.
+
+Проверить без Switch: `python wiiu_gyro_bridge.py --simulate` (имитация вращения).
+
 ## Ограничения
 
-- **Гироскоп/акселерометр не работает.** Цепочка Switch → Moonlight → Sunshine → виртуальный
-  Xbox 360 не передаёт motion-данные; в Cemu GamePad сейчас DirectInput-геймпад без гироскопа.
-  Для гироскопа нужен отдельный DSU-мост (cemuhook) на Switch + DSU-режим в Cemu — в этом
-  репозитории он не реализован.
+- Гироскоп работает через отдельный DSU-мост; точность и знаки осей зависят от контроллера
+  (Joy-Con/Pro) — при необходимости подстройте `--gyro-signs`/`--accel-signs`.
 - **Только Windows** (используются WinAPI: `EnumDisplayMonitors`, `SetWindowPos`, `xinput1_4.dll`).
 - **Один экран GamePad** (второй монитор); для Wii U GamePad-тача используется окно Cemu.
 - **Проверялось на Cemu 2.6, Python 3.15, L4T Ubuntu Noble, Moonlight-Qt L4T.**

@@ -116,6 +116,9 @@ DEFAULT_CONFIG_TEMPLATE: dict[str, Any] = {
         "fallback": True,
     },
     "relaunch_menu_on_exit": True,
+    "gyro_bridge": {
+        "enabled": True,
+    },
     "home_button": {
         "enabled": True,
         "poll_interval": 0.05,
@@ -1286,6 +1289,7 @@ class WiiULauncher:
         self.log_offset = 0
         self._log_partial = b""
         self._stop = threading.Event()
+        self.gyro_proc: Optional[subprocess.Popen] = None
 
     # ---- мониторы ----
     def _pick_second_monitor(self) -> Optional[dict[str, Any]]:
@@ -1545,6 +1549,7 @@ class WiiULauncher:
         if start_id not in titles:
             self.logger.error("Title %s не найден в config.json -> titles", start_id)
             return 1
+        self._start_gyro_bridge()
         if not self._launch_title(start_id):
             return 1
 
@@ -1615,6 +1620,24 @@ class WiiULauncher:
             self.shutdown()
         return 0
 
+    def _start_gyro_bridge(self) -> None:
+        """Запускает DSU-мост гироскопа (Switch -> Cemu) одним фоновым процессом."""
+        if not self.cfg.get("gyro_bridge", {}).get("enabled", True):
+            return
+        script = APP_DIR / "wiiu_gyro_bridge.py"
+        if not script.is_file():
+            return
+        try:
+            self.gyro_proc = subprocess.Popen(
+                [sys.executable, str(script)],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=CREATE_NO_WINDOW,
+            )
+            self.logger.info("Gyro bridge запущен: DSU 127.0.0.1:26760, motion UDP 26761")
+        except Exception as exc:  # noqa: BLE001
+            self.logger.warning("Gyro bridge не запущен: %s", exc)
+
     def shutdown(self) -> None:
         self._stop.set()
         self.sound.stop()
@@ -1623,6 +1646,13 @@ class WiiULauncher:
         except Exception:  # noqa: BLE001
             pass
         self._stop_cemu()
+        if self.gyro_proc is not None:
+            try:
+                if self.gyro_proc.poll() is None:
+                    self.gyro_proc.terminate()
+            except Exception:  # noqa: BLE001
+                pass
+            self.gyro_proc = None
 
 
 # ---------------------------------------------------------------------------
@@ -1672,6 +1702,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--check", action="store_true", help="только проверить окружение и выйти")
     parser.add_argument("--no-splash", action="store_true", help="отключить загрузочные экраны и звук")
     parser.add_argument("--no-sound", action="store_true", help="отключить только bootSound")
+    parser.add_argument("--no-gyro", action="store_true", help="не запускать DSU-мост гироскопа")
     parser.add_argument("--title", help="запустить указанный Title ID вместо Wii U Menu (отладка)")
     parser.add_argument("--test-splash", metavar="TITLE_ID", help="показать загрузочный экран тайтла N секунд и выйти")
     parser.add_argument("--test-seconds", type=float, default=2.0, help="длительность --test-splash")
@@ -1737,6 +1768,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         cfg["boot_screens"]["enabled"] = False
     if args.no_sound:
         cfg["boot_screens"]["play_sound"] = False
+    if args.no_gyro:
+        cfg["gyro_bridge"]["enabled"] = False
 
     launcher = WiiULauncher(cfg, config_path, logger, args)
     return launcher.run()
