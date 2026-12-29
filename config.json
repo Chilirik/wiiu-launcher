@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "paths": {
+    "cemu_exe": "C:\\Users\\maksk\\Desktop\\Cemu_2.6\\Cemu.exe",
+    "cemu_dir": "C:\\Users\\maksk\\Desktop\\Cemu_2.6",
+    "log_file": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\log.txt",
+    "mlc01": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01",
+    "title_list_cache": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\title_list_cache.xml"
+  },
+  "menu_title_id": "00050010-10040200",
+  "cemu_args": [
+    "-f"
+  ],
+  "second_monitor": {
+    "enabled": true,
+    "width": 854,
+    "height": 480,
+    "refresh_rate": 60,
+    "x": 1366,
+    "y": 0,
+    "auto_detect": true
+  },
+  "virtual_display": {
+    "installed": true,
+    "driver": "MTT Virtual Display Driver (VDD)",
+    "service": "Xvdd",
+    "service_state": "RUNNING",
+    "settings_file": "C:\\VirtualDisplayDriver\\vdd_settings.xml",
+    "control_exe": "C:\\Users\\maksk\\Desktop\\VDD.Control.25.7.23\\VDD Control.exe",
+    "active_monitors": 2,
+    "second_monitor_active": true,
+    "driver_packages": [
+      "mttvdd.inf_amd64_d9cd99eb029b9822",
+      "virtualdisplayadapter.inf_amd64_bcc7550a6e285f92"
+    ]
+  },
+  "sunshine": {
+    "installed": true,
+    "service": "SunshineService",
+    "service_state": "RUNNING",
+    "install_dir": "C:\\Program Files\\Sunshine",
+    "config": "C:\\Program Files\\Sunshine\\config\\sunshine.conf",
+    "output_name": "{d54a4360-26df-5f1a-b161-298c03c03b66}"
+  },
+  "boot_screens": {
+    "enabled": true,
+    "show_tv": true,
+    "show_gamepad": true,
+    "play_sound": true,
+    "min_seconds": 2.0,
+    "max_seconds": 20.0,
+    "sound_sample_rate": 48000,
+    "sound_channels": 2,
+    "fallback": true,
+    "settle_seconds": 0.35
+  },
+  "home_button": {
+    "enabled": true,
+    "poll_interval": 0.05,
+    "debounce_seconds": 0.6
+  },
+  "gamepad_window": {
+    "title": "GamePad View",
+    "title_patterns": [
+      "GamePad View",
+      "GamePad",
+      "Окно GamePad",
+      "геймпад"
+    ],
+    "wait_seconds": 20,
+    "borderless": true,
+    "topmost": false
+  },
+  "ignore_auto_switch_prefixes": [
+    "00050030"
+  ],
+  "titles": {
+    "0005000E-1FBF1000": {
+      "name": "FBF10 [patched2]",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\0005000e\\1FBF1000\\code\\drcsimple.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\0005000e\\1FBF1000\\meta",
+      "source": "sys"
+    },
+    "00050010-10004009": {
+      "name": "root",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10004009\\code\\root.rpx",
+      "meta": "",
+      "source": "sys"
+    },
+    "00050010-1000400A": {
+      "name": "root",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1000400A\\code\\root.rpx",
+      "meta": "",
+      "source": "sys"
+    },
+    "00050010-100040FF": {
+      "name": "root",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\100040FF\\code\\root.rpx",
+      "meta": "",
+      "source": "sys"
+    },
+    "00050010-10040200": {
+      "name": "Wii U Menu",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10040200\\code\\men.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10040200\\meta",
+      "source": "sys"
+    },
+    "00050010-10045200": {
+      "name": "System Updater",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10045200\\code\\updater.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10045200\\meta",
+      "source": "sys"
+    },
+    "00050010-10047200": {
+      "name": "System Settings",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10047200\\code\\set.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10047200\\meta",
+      "source": "sys"
+    },
+    "00050010-10048200": {
+      "name": "Parental Controls",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10048200\\code\\pcl.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10048200\\meta",
+      "source": "sys"
+    },
+    "00050010-10049200": {
+      "name": "User Settings",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10049200\\code\\acs.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10049200\\meta",
+      "source": "sys"
+    },
+    "00050010-1004A200": {
+      "name": "Mii Maker",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1004A200\\code\\ffl_app.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1004A200\\meta",
+      "source": "sys"
+    },
+    "00050010-1004B200": {
+      "name": "Account Settings",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1004B200\\code\\wave.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1004B200\\meta",
+      "source": "sys"
+    },
+    "00050010-1004C200": {
+      "name": "Daily Log",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1004C200\\code\\ply.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1004C200\\meta",
+      "source": "sys"
+    },
+    "00050010-1004D200": {
+      "name": "Notifications",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1004D200\\code\\inf.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1004D200\\meta",
+      "source": "sys"
+    },
+    "00050010-1004E200": {
+      "name": "Health and Safety Information",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1004E200\\code\\safe.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1004E200\\meta",
+      "source": "sys"
+    },
+    "00050010-1005A200": {
+      "name": "Wii U Chat",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1005A200\\code\\doors.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\1005A200\\meta",
+      "source": "sys"
+    },
+    "00050010-10062200": {
+      "name": "Software/Data Transfer",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10062200\\code\\WAGONU.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10062200\\meta",
+      "source": "sys"
+    },
+    "00050010-10066000": {
+      "name": "ecop",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10066000\\code\\eco_process.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050010\\10066000\\meta",
+      "source": "sys"
+    },
+    "00050030-10010209": {
+      "name": "HOME Menu",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\10010209\\code\\hbm.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\10010209\\meta",
+      "source": "sys"
+    },
+    "00050030-1001020A": {
+      "name": "HOME Menu",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001020A\\code\\hbm.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001020A\\meta",
+      "source": "sys"
+    },
+    "00050030-10011209": {
+      "name": "Long Title Name (EN)",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\10011209\\code\\error.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\10011209\\meta",
+      "source": "sys"
+    },
+    "00050030-1001120A": {
+      "name": "Long Title Name (EN)",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001120A\\code\\error.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001120A\\meta",
+      "source": "sys"
+    },
+    "00050030-100112FF": {
+      "name": "Long Title Name (EN)",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\100112FF\\code\\error.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\100112FF\\meta",
+      "source": "sys"
+    },
+    "00050030-1001220A": {
+      "name": "Internet Browser",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001220A\\code\\surf.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001220A\\meta",
+      "source": "sys"
+    },
+    "00050030-1001320A": {
+      "name": "Nintendo TVii",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001320A\\code\\Vino.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001320A\\meta",
+      "source": "sys"
+    },
+    "00050030-1001420A": {
+      "name": "Nintendo eShop",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001420A\\code\\wave.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001420A\\meta",
+      "source": "sys"
+    },
+    "00050030-1001520A": {
+      "name": "Friend List",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001520A\\code\\frd.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001520A\\meta",
+      "source": "sys"
+    },
+    "00050030-1001620A": {
+      "name": "Miiverse",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001620A\\code\\wave.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001620A\\meta",
+      "source": "sys"
+    },
+    "00050030-10017209": {
+      "name": "Wii U Electronic Manual",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\10017209\\code\\recipe.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\10017209\\meta",
+      "source": "sys"
+    },
+    "00050030-1001720A": {
+      "name": "Manual",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001720A\\code\\recipe.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001720A\\meta",
+      "source": "sys"
+    },
+    "00050030-1001820A": {
+      "name": "Download Management",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001820A\\code\\scope.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001820A\\meta",
+      "source": "sys"
+    },
+    "00050030-1001920A": {
+      "name": "Miiverse Post App",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001920A\\code\\miiverse_post.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001920A\\meta",
+      "source": "sys"
+    },
+    "00050030-1001A10A": {
+      "name": "AOC Overlay App",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001A10A\\code\\mintU.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1001A10A\\meta",
+      "source": "sys"
+    },
+    "00050030-1006D20A": {
+      "name": "amiibo Settings",
+      "path": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1006D20A\\code\\cabinet-U.rpx",
+      "meta": "C:\\Users\\maksk\\AppData\\Roaming\\Cemu\\mlc01\\sys\\title\\00050030\\1006D20A\\meta",
+      "source": "sys"
+    }
+  },
+  "relaunch_menu_on_exit": true
+}

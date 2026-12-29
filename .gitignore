@@ -1,0 +1,15 @@
+# Большие архивы и образы
+*.zip
+*.7z
+*.img
+*.bin
+# Служебные/временные
+_work/
+_stage/
+_sd_backup/
+_dl/
+__pycache__/
+*.log
+platform-tools/
+server-kit/
+switch-cyberdeck/
